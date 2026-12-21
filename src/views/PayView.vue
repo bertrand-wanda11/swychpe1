@@ -124,7 +124,7 @@ const blocks = [
     lead: 'Withdraw to your mobile money wallet. Each withdrawal is protected by a one-time code.',
     items: [
       { icon: 'key', title: 'OTP-verified', text: 'A one-time code is sent to your registered number before any money leaves your account.' },
-      { icon: 'eye', title: 'Fee shown upfront', text: `The standard ${withdrawalFee} fee and the amount you receive are shown before you confirm.` },
+      { icon: 'eye', title: 'Fee shown upfront', text: `The charge (${withdrawalFee}) and the amount you receive are shown before you confirm.` },
       { icon: 'activity', title: 'Live status', text: 'Follow every withdrawal through to completion, with failed payouts clearly flagged.' },
     ],
   },
@@ -142,9 +142,9 @@ const blocks = [
 ]
 
 const fees = [
-  { service: 'Deposits (all methods)', fee: 'Free', note: 'Your mobile money operator may apply its own charges.' },
+  { service: 'Mobile money deposit', fee: '1.5%–1.85%', note: 'Depends on your account type. Your operator may apply its own charges.' },
   { service: 'Transfer to a SwychPe member', fee: '0 XAF', note: 'Instant, any amount within your limits.' },
-  { service: 'Withdrawal to mobile money', fee: withdrawalFee, note: 'Waived on remittance inflows for Basic Accounts.' },
+  { service: 'Withdrawal to mobile money', fee: '1.65%–1.85%', note: 'Depends on your account type — see the account comparison.' },
   { service: 'Receive via QR or payment link', fee: 'Free', note: 'For personal accounts.' },
   { service: 'E-statement', fee: 'Free – standard fee', note: 'Free for Student Accounts; standard per-request fee on other tiers.' },
 ]

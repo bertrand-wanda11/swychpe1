@@ -24,6 +24,7 @@ const routes = [
   { path: '/delete_account', redirect: '/delete-account' },
   { path: '/account-deletion', redirect: '/delete-account' },
   { path: '/services', redirect: '/accounts' },
+  { path: '/compare', redirect: { path: '/accounts', hash: '#compare' } },
   { path: '/Started', redirect: '/download' },
 // Blog routes
   {

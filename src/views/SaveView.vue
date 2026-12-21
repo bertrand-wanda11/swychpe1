@@ -97,13 +97,13 @@ const options = [
     icon: 'pie',
     title: 'Cooperative shares',
     text: 'Subscribe to 1–10 ordinary shares at 10,000 XAF each and become a member-owner.',
-    points: ['Ownership stake', 'At least 50% paid up at opening', 'Held in your Shares sub-account'],
+    points: ['Ownership stake', 'Paid in full at opening', 'Held in your Shares sub-account'],
   },
   {
     icon: 'store',
     title: 'Daily Savings Account',
     text: 'Designed for traders and daily earners who deposit small amounts often.',
-    points: ['Free deposits', '3,000 XAF minimum balance', 'Payroll processing available'],
+    points: ['1.5% mobile money deposit charge', '3,000 XAF minimum balance', 'Payroll processing available'],
   },
   {
     icon: 'smartphone',

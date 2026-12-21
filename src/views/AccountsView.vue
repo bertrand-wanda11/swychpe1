@@ -36,36 +36,34 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Side by side</p>
-        <h2 class="h-section">Compare account features</h2>
-        <p class="lead">All accounts include free deposits and the standard withdrawal fee of {{ withdrawalFee }}.</p>
+        <h2 class="h-section">Compare all account types</h2>
+        <p class="lead">
+          Everything that differs between accounts, in one place. Every member starts on a Basic Account and can upgrade
+          in the app; the exact amount to pay is shown before you confirm.
+        </p>
       </div>
-      <div class="table-wrap">
-        <table class="data-table">
+      <div class="table-wrap compare-wrap">
+        <table class="data-table compare-table">
           <thead>
             <tr>
-              <th scope="col">Feature</th>
+              <th scope="col">Account</th>
               <th v-for="a in accounts" :key="a.code" scope="col">{{ a.name }}</th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="row in rows" :key="row.key">
-              <th scope="row">{{ row.label }}</th>
+            <tr v-for="row in comparisonRows" :key="row.key">
+              <th scope="row">
+                {{ row.label }}
+                <span v-if="row.soon" class="badge badge-soon soon">Coming soon</span>
+              </th>
               <td v-for="a in accounts" :key="a.code">{{ a[row.key] }}</td>
-            </tr>
-            <tr>
-              <th scope="row">Deposits</th>
-              <td v-for="a in accounts" :key="a.code">Free</td>
-            </tr>
-            <tr>
-              <th scope="row">Withdrawal fee</th>
-              <td v-for="a in accounts" :key="a.code">{{ withdrawalFee }}</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="fine">
-        Minimum balances on Mini and Daily Savings accounts are held for the life of the account and released when it is
-        closed. Basic Accounts pay no withdrawal fee on remittance inflows.
+        Mobile money charges are a percentage of the amount, shown in the app before you confirm. Minimum balances stay
+        in the account and are released when it is closed. Your mobile money operator may apply its own charges.
       </p>
     </div>
   </section>
@@ -99,7 +97,7 @@
             </tr>
           </tbody>
         </table>
-        <p class="fine">At least 50% of the share subscription must be paid up when the account is opened.</p>
+        <p class="fine">Shares are paid in full when the account is opened.</p>
       </div>
     </div>
   </section>
@@ -136,19 +134,9 @@
 import AppIcon from '../components/AppIcon.vue'
 import CtaBand from '../components/CtaBand.vue'
 import PageHero from '../components/PageHero.vue'
-import { accounts, withdrawalFee } from '../data/site'
+import { accounts, comparisonRows } from '../data/site'
 
 const icons = { basic: 'wallet', student: 'school', mini: 'smartphone', daily_savings: 'store', full_shares: 'landmark' }
-
-const rows = [
-  { key: 'audience', label: 'Who can open it' },
-  { key: 'eligibility', label: 'Eligibility' },
-  { key: 'setupFee', label: 'Setup fee' },
-  { key: 'minBalance', label: 'Minimum balance' },
-  { key: 'interest', label: 'Earns interest' },
-  { key: 'shares', label: 'Share ownership' },
-  { key: 'subAccounts', label: 'Sub-accounts' },
-]
 
 const subAccounts = [
   { name: 'Deposit', icon: 'wallet', text: 'Your everyday transactional balance.' },
@@ -161,7 +149,7 @@ const subAccounts = [
 const setupCosts = [
   { label: 'Registration fee', value: 'Free' },
   { label: 'Minimum savings balance', value: '10,000 XAF' },
-  { label: 'Ordinary shares', value: '10,000 XAF each (1–10)' },
+  { label: 'Ordinary shares', value: '10,000 XAF each (at least 1)' },
   { label: 'Solidarity fund', value: '40% of share subscription' },
   { label: 'Building contribution', value: '6,000 XAF' },
 ]
@@ -184,6 +172,30 @@ const kycCorporate = [
 </script>
 
 <style scoped>
+.compare-table {
+  min-width: 1080px;
+}
+.compare-table td {
+  min-width: 170px;
+  line-height: 1.45;
+}
+/* The row labels stay in view while the table scrolls sideways (phones, the app's in-app browser). */
+.compare-table tbody th,
+.compare-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  white-space: normal;
+  min-width: 150px;
+  max-width: 170px;
+  background: var(--surface-2);
+  box-shadow: 1px 0 0 var(--line);
+}
+.compare-table .soon {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+}
 .acct-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 }
